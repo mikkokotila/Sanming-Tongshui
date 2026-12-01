@@ -101,7 +101,8 @@ def corrected(name, body, corrections, protected):
 
 
 def check_doubtful(name, body, doubtful, protected, fixed):
-    """Each doubtful place is found alone, outside markup, and is not corrected."""
+    """Each doubtful place is found alone, outside markup, listed once, and is not corrected."""
+    seen = set()
     for row in doubtful:
         if row['file'] != name:
             continue
@@ -111,6 +112,9 @@ def check_doubtful(name, body, doubtful, protected, fixed):
             raise ConversionError(f"{name}: the doubtful place {row['before']}[{row['character']}]{row['after']} is found {len(found)} times, not once.")
         if protected[found[0]] or found[0] in fixed:
             raise ConversionError(f"{name}: the doubtful place {row['before']}[{row['character']}]{row['after']} falls in markup or is also corrected.")
+        if found[0] in seen:
+            raise ConversionError(f"{name}: the doubtful place {row['before']}[{row['character']}]{row['after']} is listed twice.")
+        seen.add(found[0])
 
 
 def regions(text):

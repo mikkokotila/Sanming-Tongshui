@@ -23,7 +23,7 @@ The source has 3,964 distinct characters in 433,837 places. Each was classified 
 | `conversion/contexts.tsv` | The 59 rules for characters whose Simplified form depends on the passage, each with the number of places it must match |
 | `conversion/unchanged.txt` | The 2,281 characters that are the same in both scripts and are in the 2013 table |
 | `conversion/corrections.tsv` | The 1,111 places where the transcription's confusion of 戍 and 戌, or of 巳, 已 and 己, is corrected |
-| `conversion/doubtful.tsv` | The 67 places read and left as transcribed |
+| `conversion/doubtful.tsv` | The 58 places read and left as transcribed |
 
 | Kind | Characters | Places | What it means |
 | --- | ---: | ---: | --- |
@@ -85,7 +85,7 @@ Each place was found by the context it stands in and then read in its sentence. 
 Not every candidate is an error. 謫戍 and 遣戍, banishment to garrison duty, are 戍 rightly (16 places). 巳 written beside 戊 in a list of each stem's Lu (甲寅丁午戊巳己午) is the branch, as is 拱巳祿, and 己 before a yang branch is often the stem (戊己辰戌丑未, 甲己子午, 戊向猴己午). 乙巳, 丁巳 and 辛巳 are pillars, and 巳酉丑 is the triad.
 
 - `conversion/corrections.tsv`: the 1,111 corrections, each with the characters around it that find it alone in its juan, and the reason.
-- `conversion/doubtful.tsv`: 67 places read and left as transcribed, with what each might be. Four are 戍: three where the intended character is the stem 戊 (戍癸, 甲戍庚), outside the decided correction, and 假文革戍. The rest are 巳, 已 or 己 in sentences that do not settle them, such as 戊巳己午, a stem with its Lu or the pair 戊己 beside the branches, and 巳亥 in a list of pillars, which may be 己亥 or 乙亥.
+- `conversion/doubtful.tsv`: 58 places read and left as transcribed, with what each might be. Four are 戍: three where the intended character is the stem 戊 (戍癸, 甲戍庚), outside the decided correction, and 假文革戍. The rest are 巳, 已 or 己 in sentences that do not settle them, such as 戊巳己午, a stem with its Lu or the pair 戊己 beside the branches, and 巳亥 in a list of pillars, which may be 己亥 or 乙亥.
 
 The search reached these contexts, not every sentence, so a confusion elsewhere may remain as transcribed. Other errors of the transcription are outside the decided correction and stay. Among them are 戌 or 戍 for the stem 戊 (寅午戊巳未, 戍癸), 巳 for 乙 (井泉巳酉 for 乙酉, as the translation's juan one note 86 explains), 已 for 乙 (戊用已夫, where the *Gujin Tushu Jicheng* has 乙; juan seven, note 87), 且 for 巳 (二且刑煞; juan twelve, note 207), 丑屬午 for 丑屬牛, 畫夜 for 晝夜, and 沽水 for 活水.
 
@@ -97,7 +97,7 @@ The search reached these contexts, not every sentence, so a confusion elsewhere 
 - a context rule matches a different number of places than recorded, or two rules match the same place;
 - a juan's length changes, or any markup, comment or glyph description changes;
 - a correction does not find its place exactly once, falls in markup or where a context rule applies, or is anything but 戍 to 戌 or one of 巳, 已 and 己 to another;
-- a doubtful place is not found exactly once, or is also corrected.
+- a doubtful place is not found exactly once, is listed twice, or is also corrected.
 
 The result was also compared, place by place, with OpenCC's own conversion (its characters and phrases) and with the Hant-Hans transform of ICU in macOS. Every difference is one of the decisions above. Besides the variant forms that neither converts, OpenCC would have written 95 of the qián 乾 as 干 and 沈思孝 as 沉思孝, and ICU writes every 俱 as 具.
 
