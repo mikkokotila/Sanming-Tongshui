@@ -25,6 +25,25 @@ The preface contributes a further **446 character units** and is not included in
 
 Source work page: [三命通會 (四庫全書本)](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)). Preface: [pinned revision 657391](https://zh.wikisource.org/w/index.php?oldid=657391); [contributor history](https://zh.wikisource.org/w/index.php?title=%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83+%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29&action=history). Exported 2026-09-25T10:48:46+00:00.
 
+## Simplified Chinese
+
+[`simplified/`](simplified/) holds all twelve juan of 《三命通会》 in Simplified Chinese, for readers of Simplified Chinese, and the Chinese reader at reader.eightchord.com reads it from there. Each juan is converted character for character from the Siku text in `source/`: nothing is added, removed or punctuated, and `source/` is unchanged. Classical variant forms are normalized to the 2013 Table of General Standard Chinese Characters, and kept only where the meaning needs them. Characters whose Simplified form depends on the passage, such as 乾, 幹, 餘, 沈 and 徵, were decided place by place. [SIMPLIFIED.md](SIMPLIFIED.md) records every decision, the references used and the checks; the tables are in `conversion/`. `python3 tools/simplify.py --check` rebuilds the text and confirms it. The transcription's own errors are carried over, as they are in `source/`.
+
+| Juan | Simplified |
+| --- | --- |
+| 01 | [juan-01.md](simplified/juan-01.md) |
+| 02 | [juan-02.md](simplified/juan-02.md) |
+| 03 | [juan-03.md](simplified/juan-03.md) |
+| 04 | [juan-04.md](simplified/juan-04.md) |
+| 05 | [juan-05.md](simplified/juan-05.md) |
+| 06 | [juan-06.md](simplified/juan-06.md) |
+| 07 | [juan-07.md](simplified/juan-07.md) |
+| 08 | [juan-08.md](simplified/juan-08.md) |
+| 09 | [juan-09.md](simplified/juan-09.md) |
+| 10 | [juan-10.md](simplified/juan-10.md) |
+| 11 | [juan-11.md](simplified/juan-11.md) |
+| 12 | [juan-12.md](simplified/juan-12.md) |
+
 ## English translation
 
 **The Siku editorial preface and all twelve juan now have complete English translations.** The translation covers the thirteen textual regions preserved in this repository’s twelve Chinese source files. See the [completion audit](TRANSLATION_AUDIT.md) for the coverage checks and their limits.
@@ -76,6 +95,12 @@ This establishes a complete, loss-checked export of the named **Wikisource trans
 ```text
 source/
   juan-01.md  …  juan-12.md
+simplified/
+  juan-01.md  …  juan-12.md   (Simplified Chinese, converted from source/)
+conversion/
+  characters.tsv, contexts.tsv, unchanged.txt   (the conversion's decisions)
+tools/
+  simplify.py   (writes and checks simplified/)
 translation/
   preface.md (English; Siku editorial notice)
   juan-01.md  (English)
@@ -93,6 +118,7 @@ translation/
 assets/
   glyphs/    (26 SVG glyph images)
 README.md
+SIMPLIFIED.md
 TRANSLATION_AUDIT.md
 LICENSE.md
 SOURCE_MANIFEST.json
@@ -100,4 +126,4 @@ SOURCE_MANIFEST.json
 
 ## Attribution and reuse
 
-The source text is attributed to Wan Minying (萬民英), as stated in the transcription. Chinese Wikisource contributors are credited through the source and history links above and in the manifest. Wikisource marks the historical work as public domain; applicable contributor material is supplied under the site's [CC BY-SA 4.0 terms](https://creativecommons.org/licenses/by-sa/4.0/). The Commons glyph records state their own reuse status individually. See `LICENSE.md` and the manifest for details.
+The source text is attributed to Wan Minying (萬民英), as stated in the transcription. Chinese Wikisource contributors are credited through the source and history links above and in the manifest. The Simplified text in `simplified/` is a character conversion of `source/` and carries the same attribution and terms. Wikisource marks the historical work as public domain; applicable contributor material is supplied under the site's [CC BY-SA 4.0 terms](https://creativecommons.org/licenses/by-sa/4.0/). The Commons glyph records state their own reuse status individually. See `LICENSE.md` and the manifest for details.
