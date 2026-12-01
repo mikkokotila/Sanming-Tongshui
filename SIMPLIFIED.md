@@ -6,7 +6,7 @@ The founder decided on 1 December 2026: the Chinese reader shows the original te
 
 ## What changes and what does not
 
-- **Character for character.** Every character of a juan becomes exactly one character. Nothing is added, removed or reordered, and no punctuation is added: the Siku text has none, and the Simplified text has none.
+- **Character for character.** Every character of a juan becomes exactly one character. Nothing is added, removed or reordered, and no punctuation is added: the Siku text has none, and the Simplified text has none. Besides the script, only the recorded corrections below change a character.
 - **Unchanged:** the structure, headings, line breaks, the 〈…〉 notes, the HTML comments, the 126 glyph images and their descriptions (the images show the source's glyphs).
 - **The front matter** names the source file and its SHA-256 checksum, and points here.
 
@@ -22,6 +22,8 @@ The source has 3,964 distinct characters in 433,837 places. Each was classified 
 | `conversion/characters.tsv` | The 1,683 characters that change, or that need a decision: target, kind, occurrences and the reason where one is needed |
 | `conversion/contexts.tsv` | The 59 rules for characters whose Simplified form depends on the passage, each with the number of places it must match |
 | `conversion/unchanged.txt` | The 2,281 characters that are the same in both scripts and are in the 2013 table |
+| `conversion/corrections.tsv` | The 1,111 places where the transcription's confusion of 戍 and 戌, or of 巳, 已 and 己, is corrected |
+| `conversion/doubtful.tsv` | The 58 places read and left as transcribed |
 
 | Kind | Characters | Places | What it means |
 | --- | ---: | ---: | --- |
@@ -64,13 +66,28 @@ Eighty-seven characters outside the 2013 table stay as they are, 129 places in a
 
 Two Simplified forms that OpenCC gives are outside the 2013 table and are kept: 瞆 (瞶) and 铓 (鋩). Five characters of the 2013 table lie outside Unicode's basic plane (𫄸, 𫐐, 𫓧, 𬘡, 𬮱), as do 25 of the kept characters; a reader's fonts may lack some of them, as they may lack the same characters in `source/`.
 
-## Not corrected
+## Corrected
 
-The conversion changes the script, not the text. The transcription's own errors stay, as `README.md` says of `source/`, and correcting them would be a separate step. Among them:
+The founder decided on 1 December 2026 that this text corrects the transcription's certain confusions of 戍 for 戌, and of 巳, 已 and 己 for one another. A place is corrected only where the context and the Siku reading settle it, and each correction is recorded; anything doubtful stays as transcribed and is listed. `source/` keeps every one of them as transcribed.
 
-- 戍 for the branch 戌, 82 times (寅午戍 for 寅午戌).
-- 巳, 已 and 己 for one another (辰屬龍已屬蛇; 其禄在己巳為爐冶之火, where the 祿 of 丙 is in 巳).
-- 丑屬午 for 丑屬牛, 畫夜 for 晝夜, 沽水 for 活水.
+| Written | Read | Places | Where, for example |
+| --- | --- | ---: | --- |
+| 戍 | 戌 | 62 | The branch: 寅午戍, 辰戍丑未, 九月建戍, 甲戍 in a pillar |
+| 巳 | 己 | 690 | The stem: 戊巳 (戊己), 甲巳 (甲己), 巳土 (己土), 巳祿在午, 巳亥 in a list of pillars, 巳日 in a day-and-hour heading, 六巳日 in the section on the 己 days, 丁為官巳為印, 巳以甲為官 |
+| 已 | 己 | 85 | 已亥 among pillars, 戊已, 午中有已祿, 甲得已合為財, 六已日 |
+| 已 | 巳 | 52 | 已屬蛇, 已中丙戊, 金生於已, 丁已 in a pillar, 已酉丑, 入已午則逢火煉 |
+| 己 | 巳 | 182 | 己酉丑, 寅申己亥, 南方己午火, 戊祿己, 丙火其禄在己 |
+| 巳 | 已 | 33 | 而巳 ending a sentence, 生生不巳, 氣巳發生, 福氣巳過, 形體巳殘 |
+| 己 | 已 | 7 | 物己成齊, 己成之土, 審己發未發, 若命己見水 |
+
+Each place was found by the context it stands in and then read in its sentence. A stem pair (戊己, 甲己), Ji Earth, a pillar in a list or a chart, the day of a day-and-hour heading, a stem's role (己為官), a run of branches (巳午未), the stems hidden in 巳 (巳中丙戊庚), and a sentence where 已, already, is the only reading: each of these settles the character. In a chart the stems check one another: a year's stem fixes the stem of each month, and a day's the stem of each hour, so 巳亥 甲戌 乙亥 癸未 can only begin with 己亥. A second reading went through every place the first search had left unsettled, every 己 it had kept as a pillar, every 己 still written before 子, 寅, 辰, 午, 申 or 戌, every 已 beside a stem or a branch and every 巳 after a yang stem, none of which is a pillar, and the sections on the six 己 days, where 巳日 and 六巳日 stand for 己日. The English translation's notes, which compare the *Gujin Tushu Jicheng*, normalize the same confusions (juan one, note 18). Every place of these confusions that a note names was checked against it, and this text reads each the same way, among them some forty the search had missed or left open, such as 甲時己時 (juan two, note 87) and the two 巳 of 二巳通看 (juan nine, note 16). Where a note leaves the reading open, as with 甲巳生 (juan seven, note 243), the place is listed as doubtful.
+
+Not every candidate is an error. 謫戍 and 遣戍, banishment to garrison duty, are 戍 rightly (16 places). 巳 written beside 戊 in a list of each stem's Lu (甲寅丁午戊巳己午) is the branch, as is 拱巳祿, and 己 before a yang branch is often the stem (戊己辰戌丑未, 甲己子午, 戊向猴己午). 乙巳, 丁巳 and 辛巳 are pillars, and 巳酉丑 is the triad.
+
+- `conversion/corrections.tsv`: the 1,111 corrections, each with the characters around it that find it alone in its juan, and the reason.
+- `conversion/doubtful.tsv`: 58 places read and left as transcribed, with what each might be. Four are 戍: three where the intended character is the stem 戊 (戍癸, 甲戍庚), outside the decided correction, and 假文革戍. The rest are 巳, 已 or 己 in sentences that do not settle them, such as 戊巳己午, a stem with its Lu or the pair 戊己 beside the branches, and 巳亥 in a list of pillars, which may be 己亥 or 乙亥.
+
+The search reached these contexts, not every sentence, so a confusion elsewhere may remain as transcribed. Other errors of the transcription are outside the decided correction and stay. Among them are 戌 or 戍 for the stem 戊 (寅午戊巳未, 戍癸), 巳 for 乙 (井泉巳酉 for 乙酉, as the translation's juan one note 86 explains), 已 for 乙 (戊用已夫, where the *Gujin Tushu Jicheng* has 乙; juan seven, note 87), 且 for 巳 (二且刑煞; juan twelve, note 207), 丑屬午 for 丑屬牛, 畫夜 for 晝夜, and 沽水 for 活水.
 
 ## Checks
 
@@ -78,8 +95,10 @@ The conversion changes the script, not the text. The transcription's own errors 
 
 - a character of the source is in none of the tables;
 - a context rule matches a different number of places than recorded, or two rules match the same place;
-- a juan's length changes, or any markup, comment or glyph description changes.
+- a juan's length changes, or any markup, comment or glyph description changes;
+- a correction does not find its place exactly once, falls in markup or where a context rule applies, or is anything but 戍 to 戌 or one of 巳, 已 and 己 to another;
+- a doubtful place is not found exactly once, is listed twice, or is also corrected.
 
 The result was also compared, place by place, with OpenCC's own conversion (its characters and phrases) and with the Hant-Hans transform of ICU in macOS. Every difference is one of the decisions above. Besides the variant forms that neither converts, OpenCC would have written 95 of the qián 乾 as 干 and 沈思孝 as 沉思孝, and ICU writes every 俱 as 具.
 
-This is a careful conversion, not an edition: nobody who reads classical Chinese has reviewed it line by line yet.
+This is a careful conversion with recorded corrections, not a critical edition: nobody who reads classical Chinese has reviewed it line by line yet.

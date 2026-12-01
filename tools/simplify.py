@@ -7,7 +7,8 @@
 The conversion is character for character: every character of the source body becomes exactly
 one character, by the reviewed tables in conversion/ (see SIMPLIFIED.md). Markup, HTML comments,
 glyph images and their descriptions are copied unchanged. Anything the tables do not cover stops
-the run; nothing is guessed.
+the run; nothing is guessed. conversion/corrections.tsv corrects, in this text only, the transcription's
+certain confusions of 戍 for 戌 and of 巳, 已 and 己 for one another, each at its one place.
 """
 import hashlib
 import pathlib
@@ -23,6 +24,8 @@ OTHER_CJK = re.compile('[⺀-⿟㇀-㇯]')  # radicals and strokes: never expect
 PROTECTED = re.compile(r'<!--[\s\S]*?-->|<[^>]*>|&[a-z]+;')
 FRONT = re.compile(r'\A---\n([\s\S]*?)\n---\n')
 KINDS = {'standard', 'variant', 'taboo', 'kept', 'context'}
+# The decided corrections: 戍 for the branch 戌, and 巳, 已 and 己 for one another.
+CORRECTIONS = {('戍', '戌')} | {(a, b) for a in '巳已己' for b in '巳已己' if a != b}
 
 
 class ConversionError(Exception):
@@ -69,7 +72,49 @@ def tables():
             raise ConversionError(f'Bad row in contexts.tsv: {row}')
         pattern = re.compile(f"(?<={re.escape(row['before'])}){re.escape(character)}(?={re.escape(row['after'])})")
         rules.append({**row, 'pattern': pattern, 'count': int(row['count']), 'found': 0})
-    return mapping, kinds, rules
+    corrections = rows('corrections.tsv')
+    for row in corrections:
+        if (row['source'], row['target']) not in CORRECTIONS or not row['reason']:
+            raise ConversionError(f'Bad row in corrections.tsv: {row}')
+    doubtful = rows('doubtful.tsv')
+    for row in doubtful:
+        if row['character'] not in ('戍', '巳', '已', '己') or not row['note']:
+            raise ConversionError(f'Bad row in doubtful.tsv: {row}')
+    return mapping, kinds, rules, corrections, doubtful
+
+
+def corrected(name, body, corrections, protected):
+    """{index: character} for this juan's corrections; each must find its place, alone, outside markup."""
+    out = {}
+    for row in corrections:
+        if row['file'] != name:
+            continue
+        needle = row['before'] + row['source'] + row['after']
+        found = [m.start() + len(row['before']) for m in re.finditer(re.escape(needle), body)]
+        if len(found) != 1:
+            raise ConversionError(f"{name}: the correction {row['before']}[{row['source']}]{row['after']} is found {len(found)} times, not once.")
+        index = found[0]
+        if protected[index] or index in out:
+            raise ConversionError(f"{name}: the correction {row['before']}[{row['source']}]{row['after']} falls in markup or on another.")
+        out[index] = row['target']
+    return out
+
+
+def check_doubtful(name, body, doubtful, protected, fixed):
+    """Each doubtful place is found alone, outside markup, listed once, and is not corrected."""
+    seen = set()
+    for row in doubtful:
+        if row['file'] != name:
+            continue
+        needle = row['before'] + row['character'] + row['after']
+        found = [m.start() + len(row['before']) for m in re.finditer(re.escape(needle), body)]
+        if len(found) != 1:
+            raise ConversionError(f"{name}: the doubtful place {row['before']}[{row['character']}]{row['after']} is found {len(found)} times, not once.")
+        if protected[found[0]] or found[0] in fixed:
+            raise ConversionError(f"{name}: the doubtful place {row['before']}[{row['character']}]{row['after']} falls in markup or is also corrected.")
+        if found[0] in seen:
+            raise ConversionError(f"{name}: the doubtful place {row['before']}[{row['character']}]{row['after']} is listed twice.")
+        seen.add(found[0])
 
 
 def regions(text):
@@ -84,11 +129,13 @@ def regions(text):
         yield position, len(text), False
 
 
-def convert_body(name, body, mapping, rules):
+def convert_body(name, body, mapping, rules, corrections, doubtful):
     protected = bytearray(len(body))
     for start, end, is_protected in regions(body):
         if is_protected:
             protected[start:end] = b'\x01' * (end - start)
+    fixed = corrected(name, body, corrections, protected)
+    check_doubtful(name, body, doubtful, protected, fixed)
     chosen = {}
     for rule in rules:
         for match in rule['pattern'].finditer(body):
@@ -99,6 +146,8 @@ def convert_body(name, body, mapping, rules):
                 raise ConversionError(f'{name}: two context rules match {body[index]} at {index}.')
             chosen[index] = rule['target']
             rule['found'] += 1
+    if set(fixed) & set(chosen):
+        raise ConversionError(f'{name}: a correction and a context rule both apply at {min(set(fixed) & set(chosen))}.')
     out = []
     for index, character in enumerate(body):
         if protected[index] or not HAN.match(character):
@@ -108,7 +157,7 @@ def convert_body(name, body, mapping, rules):
             continue
         if character not in mapping:
             raise ConversionError(f'{name}: {character} (U+{ord(character):04X}) at {index} is not in the conversion tables.')
-        out.append(chosen.get(index, mapping[character]))
+        out.append(fixed.get(index) or chosen.get(index, mapping[character]))
     result = ''.join(out)
     if len(result) != len(body):
         raise ConversionError(f'{name}: the conversion changed the length of the text.')
@@ -148,15 +197,18 @@ def front_matter(name, source_text, mapping):
 
 
 def build():
-    mapping, _, rules = tables()
+    mapping, _, rules, corrections, doubtful = tables()
     files = sorted(SOURCE.glob('juan-*.md'))
     if [f.name for f in files] != [f'juan-{n:02d}.md' for n in range(1, 13)]:
         raise ConversionError('source/ must hold juan-01.md to juan-12.md.')
+    for row in corrections + doubtful:
+        if row['file'] not in {f.name for f in files}:
+            raise ConversionError(f"A row of corrections.tsv or doubtful.tsv names no juan: {row}")
     output = {}
     for path in files:
         text = path.read_text(encoding='utf-8')
         front, body = front_matter(path.name, text, mapping)
-        output[path.name] = front + convert_body(path.name, body, mapping, rules)
+        output[path.name] = front + convert_body(path.name, body, mapping, rules, corrections, doubtful)
     for rule in rules:
         if rule['found'] != rule['count']:
             raise ConversionError(
